@@ -1,0 +1,62 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "usernames": {
+      "$username": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (!data.exists() || data.val() == auth.uid)"
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid",
+        "username": {
+          ".read": "auth != null"
+        }
+      }
+    },
+    "friendStats": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || root.child('friends').child(auth.uid).child($uid).val() == true)",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "friendRequests": {
+      "$targetUid": {
+        ".read": "auth != null && auth.uid == $targetUid",
+        "$requesterUid": {
+          ".write": "auth != null && (auth.uid == $targetUid || auth.uid == $requesterUid)"
+        }
+      }
+    },
+    "friends": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        "$friendUid": {
+          ".write": "auth != null && (auth.uid == $uid || auth.uid == $friendUid)"
+        }
+      }
+    },
+    "challenges": {
+      "$targetUid": {
+        ".read": "auth != null && auth.uid == $targetUid",
+        "$hostUid": {
+          ".write": "auth != null && (auth.uid == $targetUid || auth.uid == $hostUid)"
+        }
+      }
+    },
+    "lobbies": {
+      "$lobbyId": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "events": {
+          "$eventId": {
+            ".validate": "newData.hasChildren(['playerId', 'type', 'timestamp']) && ((data.exists() && newData.child('eventId').val() == data.child('eventId').val() && newData.child('playerId').val() == data.child('playerId').val() && newData.child('row').val() == data.child('row').val() && newData.child('column').val() == data.child('column').val() && newData.child('result').val() == data.child('result').val() && newData.child('type').val() == data.child('type').val() && newData.child('timestamp').val() == data.child('timestamp').val()) || (!data.exists() && newData.child('playerId').val() == auth.uid))"
+          }
+        }
+      }
+    }
+  }
+}

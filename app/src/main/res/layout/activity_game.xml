@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/gameRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="10dp">
+
+    <!-- Top bar -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp">
+
+        <ImageButton
+            android:id="@+id/exitButton"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_alignParentStart="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Exit game"
+            android:padding="8dp"
+            android:src="@drawable/ic_back"
+            android:tint="?attr/colorControlNormal" />
+
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:text="Battleship"
+            android:textSize="21sp"
+            android:textStyle="bold" />
+
+    </RelativeLayout>
+
+    <!-- Game status -->
+    <TextView
+        android:id="@+id/gameStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Place your ships"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="5dp" />
+
+    <!-- Ship selector -->
+    <LinearLayout
+        android:id="@+id/shipSelector"
+        android:layout_width="match_parent"
+        android:layout_height="38dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:layout_marginBottom="4dp">
+
+        <TextView
+            android:id="@+id/shipCarrierButton"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
+            android:gravity="center"
+            android:text="5"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorControlNormal"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground" />
+
+        <TextView
+            android:id="@+id/shipBattleshipButton"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
+            android:gravity="center"
+            android:text="4"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorControlNormal"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground" />
+
+        <TextView
+            android:id="@+id/shipCruiserButton"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
+            android:gravity="center"
+            android:text="3"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorControlNormal"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground" />
+
+        <TextView
+            android:id="@+id/shipSubmarineButton"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
+            android:gravity="center"
+            android:text="3"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorControlNormal"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground" />
+
+        <TextView
+            android:id="@+id/shipDestroyerButton"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
+            android:gravity="center"
+            android:text="2"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorControlNormal"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground" />
+
+    </LinearLayout>
+
+    <!-- Placement instructions -->
+    <TextView
+        android:id="@+id/placementInstruction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Press and move to preview. Release to place."
+        android:textSize="13sp"
+        android:layout_marginBottom="0dp" />
+
+    <!-- Hidden during placement; weights are changed by GameLayoutController for battle. -->
+    <!-- Enemy section -->
+    <LinearLayout
+        android:id="@+id/enemySection"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="top|center_horizontal"
+        android:paddingTop="10dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/enemyTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Enemy's board"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="-2dp" />
+
+        <LinearLayout
+            android:id="@+id/enemyBoardContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center" />
+
+        <View
+            android:id="@+id/turnIndicator"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="start"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="4dp"
+            android:contentDescription="Turn indicator" />
+
+    </LinearLayout>
+
+    <!-- Player section is reused for compact placement and expanded battle layouts. -->
+    <!-- Player section -->
+    <FrameLayout
+        android:id="@+id/playerSection"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:id="@+id/playerBoardGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <TextView
+                android:id="@+id/playerTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Your Board"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="2dp" />
+
+            <LinearLayout
+                android:id="@+id/playerBoardContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- Bottom controls -->
+    <RelativeLayout
+        android:id="@+id/bottomControls"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="2dp">
+
+        <!-- Reset -->
+        <ImageButton
+            android:id="@+id/resetShipsButton"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Reset ships"
+            android:padding="10dp"
+            android:src="@drawable/ic_reset"
+            android:tint="?attr/colorControlNormal" />
+
+        <!-- Orientation selector -->
+        <LinearLayout
+            android:id="@+id/orientationSelector"
+            android:layout_width="96dp"
+            android:layout_height="48dp"
+            android:layout_centerInParent="true"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/horizontalButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Horizontal"
+                android:padding="10dp"
+                android:src="@drawable/ic_horizontal"
+                android:tint="?attr/colorControlNormal" />
+
+            <ImageButton
+                android:id="@+id/verticalButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Vertical"
+                android:padding="10dp"
+                android:src="@drawable/ic_vertical"
+                android:tint="?attr/colorControlNormal" />
+
+        </LinearLayout>
+
+        <!-- Start -->
+        <ImageButton
+            android:id="@+id/startBattleButton"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Start battle"
+            android:padding="10dp"
+            android:src="@drawable/ic_check"
+            android:tint="?attr/colorControlNormal"
+            android:enabled="false"
+            android:alpha="0.35" />
+
+    </RelativeLayout>
+
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/gameOverControls"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="bottom"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:visibility="gone"
+    android:layout_marginBottom="10dp">
+
+    <Button
+        android:id="@+id/homeButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="6dp"
+        android:text="@string/home" />
+
+    <Button
+        android:id="@+id/rematchButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="6dp"
+        android:text="@string/rematch" />
+
+</LinearLayout>
+
+</FrameLayout>
